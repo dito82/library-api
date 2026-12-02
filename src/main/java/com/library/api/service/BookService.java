@@ -35,29 +35,28 @@ public class BookService {
 	public Book insert(BookRequestDTO dto) {
 
 		Book book = new Book();
-
 		// Copiando os dados recebidos pelo DTO para a entidade.
-		book.setTitle(dto.getTitle());
-		book.setAuthor(dto.getAuthor());
-		book.setIsbn(dto.getIsbn());
-		book.setPublicationYear(dto.getPublicationYear());
-		book.setPrice(dto.getPrice());
-		book.setAvailable(dto.getAvailable());
-
+		copyToEntity(book, dto);
 		return bookRepository.save(book);
 	}
 
 	public Book update(Long id, BookRequestDTO dto) {
 
 		Book book = findById(id);
+		copyToEntity(book, dto);
+
+		return bookRepository.save(book);
+	}
+	
+	private void copyToEntity(Book book, BookRequestDTO dto) {
+		
 		book.setTitle(dto.getTitle());
 		book.setAuthor(dto.getAuthor());
 		book.setIsbn(dto.getIsbn());
 		book.setPublicationYear(dto.getPublicationYear());
 		book.setPrice(dto.getPrice());
 		book.setAvailable(dto.getAvailable());
-
-		return bookRepository.save(book);
+		
 	}
 
 }
