@@ -7,13 +7,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.library.api.dto.BookRequestDTO;
 import com.library.api.entity.Book;
-import com.library.api.repository.BookRepository;
 import com.library.api.service.BookService;
 
 import jakarta.validation.Valid;
@@ -22,12 +22,10 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/books")
 public class BookController {
 
-	private final BookRepository bookRepository;
 	private final BookService bookService;
 
-	public BookController(BookService bookService, BookRepository bookRepository) {
+	public BookController(BookService bookService) {
 		this.bookService = bookService;
-		this.bookRepository = bookRepository;
 	}
 
 	@GetMapping
@@ -46,5 +44,12 @@ public class BookController {
 	public ResponseEntity<Book> insert(@Valid @RequestBody BookRequestDTO dto) {
 		Book book = bookService.insert(dto);
 		return ResponseEntity.status(HttpStatus.CREATED).body(book);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<Book> update(@PathVariable Long id, @Valid @RequestBody BookRequestDTO dto) {
+		
+		Book book = bookService.update(id, dto);
+		return ResponseEntity.ok(book);
 	}
 }

@@ -47,4 +47,17 @@ public class BookService {
 		return bookRepository.save(book);
 	}
 
+	public Book update(Long id, BookRequestDTO dto) {
+
+		Book book = findById(id);
+		book.setTitle(dto.getTitle());
+		book.setAuthor(dto.getAuthor());
+		book.setIsbn(dto.getIsbn());
+		book.setPublicationYear(dto.getPublicationYear());
+		book.setPrice(dto.getPrice());
+		book.setAvailable(dto.getAvailable());
+
+		return bookRepository.save(book);
+	}
+
 }
