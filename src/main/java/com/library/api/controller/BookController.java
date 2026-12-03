@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -45,11 +46,17 @@ public class BookController {
 		Book book = bookService.insert(dto);
 		return ResponseEntity.status(HttpStatus.CREATED).body(book);
 	}
-	
+
 	@PutMapping("/{id}")
 	public ResponseEntity<Book> update(@PathVariable Long id, @Valid @RequestBody BookRequestDTO dto) {
-		
+
 		Book book = bookService.update(id, dto);
 		return ResponseEntity.ok(book);
+	}
+
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> delete(@PathVariable Long id) {
+		bookService.delete(id);
+		return ResponseEntity.noContent().build();
 	}
 }

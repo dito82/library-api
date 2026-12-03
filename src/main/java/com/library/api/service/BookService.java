@@ -48,6 +48,11 @@ public class BookService {
 		return bookRepository.save(book);
 	}
 	
+	public void delete(Long id) {
+		Book book = findById(id);
+		bookRepository.delete(book);
+	}
+	
 	private void copyToEntity(Book book, BookRequestDTO dto) {
 		
 		book.setTitle(dto.getTitle());
