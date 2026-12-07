@@ -1,7 +1,7 @@
 package com.library.api.service;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -23,8 +23,8 @@ public class BookService {
 		this.bookRepository = bookRepository;
 	}
 
-	public List<Book> findAll() {
-		return bookRepository.findAll();
+	public Page<Book> findAll(Pageable pageable) {
+		return bookRepository.findAll(pageable);
 	}
 
 	public Book findById(Long id) {
@@ -47,21 +47,21 @@ public class BookService {
 
 		return bookRepository.save(book);
 	}
-	
+
 	public void delete(Long id) {
 		Book book = findById(id);
 		bookRepository.delete(book);
 	}
-	
+
 	private void copyToEntity(Book book, BookRequestDTO dto) {
-		
+
 		book.setTitle(dto.getTitle());
 		book.setAuthor(dto.getAuthor());
 		book.setIsbn(dto.getIsbn());
 		book.setPublicationYear(dto.getPublicationYear());
 		book.setPrice(dto.getPrice());
 		book.setAvailable(dto.getAvailable());
-		
+
 	}
 
 }

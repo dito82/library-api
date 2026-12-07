@@ -1,7 +1,8 @@
 package com.library.api.controller;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,8 +31,8 @@ public class BookController {
 	}
 
 	@GetMapping
-	public List<Book> findAll() {
-		return bookService.findAll();
+	public Page<Book> findAll(@PageableDefault(size = 10, sort = "title") Pageable pageable) {
+		return bookService.findAll(pageable);
 	}
 
 	@GetMapping("/{id}")
