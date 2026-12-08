@@ -1,5 +1,7 @@
 package com.library.api.service;
 
+import java.math.BigDecimal;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -25,6 +27,12 @@ public class BookService {
 
 	public Page<Book> findAll(Pageable pageable) {
 		return bookRepository.findAll(pageable);
+	}
+
+	public Page<Book> search(String title, String author, Boolean available, BigDecimal minPrice, BigDecimal maxPrice,
+			Pageable pageable) {
+
+		return bookRepository.search(title, author, available, minPrice, maxPrice, pageable);
 	}
 
 	public Book findById(Long id) {

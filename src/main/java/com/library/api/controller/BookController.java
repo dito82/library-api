@@ -1,5 +1,7 @@
 package com.library.api.controller;
 
+import java.math.BigDecimal;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -12,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.library.api.dto.BookRequestDTO;
@@ -35,10 +38,20 @@ public class BookController {
 		return bookService.findAll(pageable);
 	}
 
+	@GetMapping("/search")
+	public Page<Book> search(@RequestParam(required = false) String title,
+			@RequestParam(required = false) String author, @RequestParam(required = false) Boolean available,
+			@RequestParam(required = false) BigDecimal minPrice, @RequestParam(required = false) BigDecimal maxPrice,
+			@PageableDefault(size = 10, sort = "title") Pageable pageable) {
+		
+		return bookService.search(title, author, available, minPrice, maxPrice, pageable);
+	}
+
 	@GetMapping("/{id}")
 	public Book findById(@PathVariable Long id) {
 		return bookService.findById(id);
 	}
+
 
 	// O @Valid solicita que o Spring valide os campos do DTO antes de executar o
 	// método.
