@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.library.api.dto.BookCategoryRequestDTO;
 import com.library.api.dto.BookRequestDTO;
 import com.library.api.entity.Book;
 import com.library.api.service.BookService;
@@ -43,7 +45,7 @@ public class BookController {
 			@RequestParam(required = false) String author, @RequestParam(required = false) Boolean available,
 			@RequestParam(required = false) BigDecimal minPrice, @RequestParam(required = false) BigDecimal maxPrice,
 			@PageableDefault(size = 10, sort = "title") Pageable pageable) {
-		
+
 		return bookService.search(title, author, available, minPrice, maxPrice, pageable);
 	}
 
@@ -51,7 +53,6 @@ public class BookController {
 	public Book findById(@PathVariable Long id) {
 		return bookService.findById(id);
 	}
-
 
 	// O @Valid solicita que o Spring valide os campos do DTO antes de executar o
 	// método.
@@ -73,4 +74,13 @@ public class BookController {
 		bookService.delete(id);
 		return ResponseEntity.noContent().build();
 	}
+
+	@PatchMapping("/{id}/category")
+	public ResponseEntity<Book> assignCategory(@PathVariable Long id, @Valid @RequestBody BookCategoryRequestDTO dto) {
+
+		Book book = bookService.assignCategory(id, dto.getCategoryId());
+
+		return ResponseEntity.ok(book);
+	}
+
 }

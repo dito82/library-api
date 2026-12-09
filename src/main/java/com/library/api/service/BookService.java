@@ -10,7 +10,9 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.library.api.dto.BookRequestDTO;
 import com.library.api.entity.Book;
+import com.library.api.entity.Category;
 import com.library.api.repository.BookRepository;
+import com.library.api.repository.CategoryRepository;
 
 /*Essa anotação informa ao Spring:
 Esta classe representa um componente da camada de serviço da aplicação.
@@ -20,9 +22,12 @@ Quando a aplicação inicia, o Spring realiza o processo chamado Component Scan.
 public class BookService {
 
 	private final BookRepository bookRepository;
+	private final CategoryRepository categoryRepository;
 
-	public BookService(BookRepository bookRepository) {
+	public BookService(BookRepository bookRepository, CategoryRepository categoryRepository) {
+
 		this.bookRepository = bookRepository;
+		this.categoryRepository = categoryRepository;
 	}
 
 	public Page<Book> findAll(Pageable pageable) {
@@ -57,8 +62,18 @@ public class BookService {
 	}
 
 	public void delete(Long id) {
+
 		Book book = findById(id);
 		bookRepository.delete(book);
+	}
+
+	public Book assignCategory(Long bookId, Long categoryId) {
+
+		Book book = findById(bookId);
+		Category category = categoryRepository.findById(categoryId)
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found."));
+		book.setCategory(category);
+		return bookRepository.save(book);
 	}
 
 	private void copyToEntity(Book book, BookRequestDTO dto) {
