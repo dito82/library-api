@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.library.api.dto.BookCategoryRequestDTO;
 import com.library.api.dto.BookRequestDTO;
+import com.library.api.dto.BookResponseDTO;
 import com.library.api.entity.Book;
 import com.library.api.service.BookService;
 
@@ -36,12 +37,12 @@ public class BookController {
 	}
 
 	@GetMapping
-	public Page<Book> findAll(@PageableDefault(size = 10, sort = "title") Pageable pageable) {
+	public Page<BookResponseDTO> findAll(Pageable pageable) {
 		return bookService.findAll(pageable);
 	}
 
 	@GetMapping("/search")
-	public Page<Book> search(@RequestParam(required = false) String title,
+	public Page<BookResponseDTO> search(@RequestParam(required = false) String title,
 			@RequestParam(required = false) String author, @RequestParam(required = false) Boolean available,
 			@RequestParam(required = false) BigDecimal minPrice, @RequestParam(required = false) BigDecimal maxPrice,
 			@PageableDefault(size = 10, sort = "title") Pageable pageable) {
@@ -50,7 +51,7 @@ public class BookController {
 	}
 
 	@GetMapping("/{id}")
-	public Book findById(@PathVariable Long id) {
+	public BookResponseDTO findById(@PathVariable Long id) {
 		return bookService.findById(id);
 	}
 
@@ -74,13 +75,14 @@ public class BookController {
 		bookService.delete(id);
 		return ResponseEntity.noContent().build();
 	}
-
+	
 	@PatchMapping("/{id}/category")
-	public ResponseEntity<Book> assignCategory(@PathVariable Long id, @Valid @RequestBody BookCategoryRequestDTO dto) {
+	public ResponseEntity<BookResponseDTO> assignCategory(@PathVariable Long id,
+			@Valid @RequestBody BookCategoryRequestDTO dto) {
 
-		Book book = bookService.assignCategory(id, dto.getCategoryId());
+		BookResponseDTO response = bookService.assignCategory(id, dto.getCategoryId());
 
-		return ResponseEntity.ok(book);
+		return ResponseEntity.ok(response);
 	}
 
 }
