@@ -1,9 +1,11 @@
+
 package com.library.api.repository;
 
 import java.math.BigDecimal;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -12,6 +14,11 @@ import com.library.api.entity.Book;
 
 public interface BookRepository extends JpaRepository<Book, Long> {
 
+	@Override
+	@EntityGraph(attributePaths = "category")
+	Page<Book> findAll(Pageable pageable);
+
+	@EntityGraph(attributePaths = "category")
 	@Query("""
 			SELECT b FROM Book b
 			WHERE (CAST(:title AS string) IS NULL OR
@@ -27,11 +34,4 @@ public interface BookRepository extends JpaRepository<Book, Long> {
 	Page<Book> search(@Param("title") String title, @Param("author") String author,
 			@Param("available") Boolean available, @Param("minPrice") BigDecimal minPrice,
 			@Param("maxPrice") BigDecimal maxPrice, Pageable pageable);
-
 }
-
-/*
- * Herdando funcionalidades de JpaRepository. Sem escrever nenhuma
- * implementação, nosso Repository já possui: save(book); findById(id);
- * findAll(); deleteById(id); existsById(id); count();
- */
