@@ -50,20 +50,25 @@ public class BookService {
 		return toResponseDTO(findEntityById(id));
 	}
 
-	public Book insert(BookRequestDTO dto) {
+	@Transactional
+	public BookResponseDTO insert(BookRequestDTO dto) {
 
 		Book book = new Book();
 		// Copiando os dados recebidos pelo DTO para a entidade.
 		copyToEntity(book, dto);
-		return bookRepository.save(book);
+		Book saveBook = bookRepository.save(book);
+
+		return toResponseDTO(saveBook);
 	}
 
-	public Book update(Long id, BookRequestDTO dto) {
+	@Transactional
+	public BookResponseDTO update(Long id, BookRequestDTO dto) {
 
 		Book book = findEntityById(id);
 		copyToEntity(book, dto);
+		Book updateBook = bookRepository.save(book);
 
-		return bookRepository.save(book);
+		return toResponseDTO(updateBook);
 	}
 
 	public void delete(Long id) {

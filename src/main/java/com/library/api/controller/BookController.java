@@ -21,7 +21,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.library.api.dto.BookCategoryRequestDTO;
 import com.library.api.dto.BookRequestDTO;
 import com.library.api.dto.BookResponseDTO;
-import com.library.api.entity.Book;
 import com.library.api.service.BookService;
 
 import jakarta.validation.Valid;
@@ -58,16 +57,16 @@ public class BookController {
 	// O @Valid solicita que o Spring valide os campos do DTO antes de executar o
 	// método.
 	@PostMapping
-	public ResponseEntity<Book> insert(@Valid @RequestBody BookRequestDTO dto) {
-		Book book = bookService.insert(dto);
-		return ResponseEntity.status(HttpStatus.CREATED).body(book);
+	public ResponseEntity<BookResponseDTO> insert(@Valid @RequestBody BookRequestDTO dto) {
+		BookResponseDTO response = bookService.insert(dto);
+		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<Book> update(@PathVariable Long id, @Valid @RequestBody BookRequestDTO dto) {
+	public ResponseEntity<BookResponseDTO> update(@PathVariable Long id, @Valid @RequestBody BookRequestDTO dto) {
 
-		Book book = bookService.update(id, dto);
-		return ResponseEntity.ok(book);
+		BookResponseDTO response = bookService.update(id, dto);
+		return ResponseEntity.ok(response);
 	}
 
 	@DeleteMapping("/{id}")
