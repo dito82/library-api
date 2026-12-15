@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -44,6 +45,19 @@ public class GlobalExceptionHandler {
 				HttpStatus.BAD_REQUEST.getReasonPhrase(), message, request.getRequestURI());
 
 		return ResponseEntity.badRequest().body(error);
+	}
+
+	@ExceptionHandler(DataIntegrityViolationException.class)
+	public ResponseEntity<ApiError> handleDataIntegrity(DataIntegrityViolationException exception,
+			HttpServletRequest request) {
+
+		log.warn("Database integrity violation: {}", exception.getMostSpecificCause().getMessage());
+
+		ApiError error = new ApiError(LocalDateTime.now(), HttpStatus.CONFLICT.value(),
+				HttpStatus.CONFLICT.getReasonPhrase(), "A record with this ISBN already exists.",
+				request.getRequestURI());
+
+		return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
 	}
 
 	@ExceptionHandler(Exception.class)
